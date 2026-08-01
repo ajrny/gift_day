@@ -1,0 +1,115 @@
+.message-page {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 5% 4rem;
+}
+
+.letter-card {
+    max-width: 720px;
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(168, 85, 247, 0.1);
+    animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-header {
+    margin-bottom: 1.5rem;
+}
+
+.letter-emoji {
+    font-size: 3rem;
+    display: inline-block;
+    margin-bottom: 0.8rem;
+    animation: pulseHeart 1.5s ease infinite;
+}
+
+@keyframes pulseHeart {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.letter-card h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    background: linear-gradient(135deg, var(--purple-light), var(--pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.reveal-btn {
+    margin-bottom: 1.8rem;
+}
+
+.letter-text {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 1.2s ease, opacity 0.8s ease;
+    text-align: left;
+}
+
+.letter-text.visible {
+    max-height: 2000px;
+    opacity: 1;
+}
+
+.letter-text p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: var(--text);
+    font-weight: 400;
+}
+
+.letter-text p::first-letter {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: var(--purple-light);
+    float: left;
+    line-height: 1;
+    padding-right: 0.4rem;
+}
+
+.typewriter-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.2em;
+    background: var(--purple-light);
+    vertical-align: text-bottom;
+    margin-left: 3px;
+    animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}

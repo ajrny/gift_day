@@ -1,0 +1,173 @@
+.photos-page {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    padding: 2rem 5% 4rem;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.page-header h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.8rem, 8vw, 4.5rem);
+    margin-bottom: 0.5rem;
+}
+
+.page-header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.polaroid {
+    background: #fff;
+    padding: 0.8rem 0.8rem 1.2rem;
+    border-radius: 6px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.polaroid:hover {
+    transform: scale(1.05) rotate(0deg) !important;
+    box-shadow: 0 18px 50px rgba(168, 85, 247, 0.3);
+    z-index: 5;
+    position: relative;
+}
+
+.tilt-left {
+    transform: rotate(-2.5deg);
+}
+
+.tilt-right {
+    transform: rotate(2.5deg);
+}
+
+.polaroid-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 3px;
+    margin-bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.polaroid-img.placeholder {
+    background: linear-gradient(135deg, #2a1b45, #3b2263, #4c2a7a);
+    border: 1px dashed rgba(168, 85, 247, 0.5);
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: center;
+    color: var(--purple-light);
+}
+
+.polaroid-img.placeholder .placeholder-icon {
+    font-size: 2.6rem;
+    opacity: 0.8;
+}
+
+.polaroid-img.placeholder p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+.polaroid-caption {
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #4a3b5c;
+    padding: 0.2rem 0;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 6, 20, 0.92);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    padding: 2rem;
+}
+
+.lightbox.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lightbox-image {
+    max-width: min(85vw, 800px);
+    max-height: 85vh;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 16px;
+    box-shadow: 0 0 60px rgba(168, 85, 247, 0.3);
+    animation: lightboxZoom 0.3s ease;
+}
+
+@keyframes lightboxZoom {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.lightbox-close:hover {
+    background: var(--purple);
+    color: #fff;
+    transform: rotate(90deg);
+    box-shadow: 0 0 18px var(--glow);
+}
+
+@media (max-width: 600px) {
+    .photo-grid {
+        gap: 1.5rem;
+        padding: 0.5rem;
+    }
+}
+
